@@ -6,8 +6,7 @@ interface DataValueCardProps {
   label: string;
   value: string | number;
   unit?: string;
-  confidence?: number;
-  outOfRange?: boolean;
+  status?: "perfect" | "out_of_range" | "extreme";
   category?: string;
 }
 
@@ -15,41 +14,40 @@ export default function DataValueCard({
   label,
   value,
   unit,
-  confidence = 100,
-  outOfRange = false,
+  status = "perfect",
   category,
 }: DataValueCardProps) {
-  const getConfidenceBadge = () => {
-    if (confidence >= 95) {
+  const getStatusBadge = () => {
+    if (status === "perfect") {
       return (
         <Badge variant="default" className="gap-1 bg-emerald-500/20 text-emerald-400 border-emerald-500/30">
           <CheckCircle className="h-3 w-3" />
-          High
+          Perfect
         </Badge>
       );
-    } else if (confidence >= 90) {
+    } else if (status === "out_of_range") {
       return (
         <Badge variant="secondary" className="gap-1 bg-amber-500/20 text-amber-400 border-amber-500/30">
           <AlertTriangle className="h-3 w-3" />
-          Medium
+          Out of Range
         </Badge>
       );
     } else {
       return (
         <Badge variant="destructive" className="gap-1 bg-red-500/20 text-red-400 border-red-500/30">
           <AlertCircle className="h-3 w-3" />
-          Low
+          Extreme
         </Badge>
       );
     }
   };
 
   return (
-    <Card className={outOfRange ? "border-amber-500/50 bg-amber-500/5" : ""}>
+    <Card className={status !== "perfect" ? "border-amber-500/50 bg-amber-500/5" : ""}>
       <CardContent className="p-4">
         <div className="flex items-start justify-between gap-2 mb-2">
           <div className="text-sm text-muted-foreground">{label}</div>
-          {getConfidenceBadge()}
+          {getStatusBadge()}
         </div>
         <div className="flex items-baseline gap-2">
           <span className="text-2xl font-bold font-mono" data-testid={`value-${label.toLowerCase().replace(/\s/g, '-')}`}>
@@ -59,12 +57,6 @@ export default function DataValueCard({
         </div>
         {category && (
           <div className="mt-2 text-xs text-muted-foreground">{category}</div>
-        )}
-        {outOfRange && (
-          <div className="mt-2 flex items-center gap-1 text-xs text-amber-600">
-            <AlertCircle className="h-3 w-3" />
-            <span>Out of normal range</span>
-          </div>
         )}
       </CardContent>
     </Card>

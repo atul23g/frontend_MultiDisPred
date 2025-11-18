@@ -19,12 +19,12 @@ const steps = [
 
 // TODO: Remove mock data
 const mockExtractedData = [
-  { label: "Blood Pressure", value: "120/80", unit: "mmHg", confidence: 98, category: "Cardiac" },
-  { label: "Heart Rate", value: "75", unit: "bpm", confidence: 99, category: "Cardiac" },
-  { label: "Blood Sugar", value: "240", unit: "mg/dL", confidence: 92, outOfRange: true, category: "Diabetes" },
-  { label: "Cholesterol", value: "195", unit: "mg/dL", confidence: 88, category: "Cardiac" },
-  { label: "Hemoglobin", value: "14.2", unit: "g/dL", confidence: 96, category: "CBC" },
-  { label: "White Blood Cells", value: "7.5", unit: "K/μL", confidence: 94, category: "CBC" },
+  { label: "Blood Pressure", value: "120/80", unit: "mmHg", status: "perfect" as const, category: "Cardiac" },
+  { label: "Heart Rate", value: "75", unit: "bpm", status: "perfect" as const, category: "Cardiac" },
+  { label: "Blood Sugar", value: "240", unit: "mg/dL", status: "extreme" as const, category: "Diabetes" },
+  { label: "Cholesterol", value: "195", unit: "mg/dL", status: "out_of_range" as const, category: "Cardiac" },
+  { label: "Hemoglobin", value: "14.2", unit: "g/dL", status: "perfect" as const, category: "CBC" },
+  { label: "White Blood Cells", value: "7.5", unit: "K/μL", status: "perfect" as const, category: "CBC" },
 ];
 
 const symptoms = [
@@ -44,7 +44,7 @@ export default function Upload() {
       setCurrentStep(currentStep + 1);
     } else {
       // TODO: Remove mock navigation
-      setLocation("/history");
+      setLocation("/results");
     }
   };
 
@@ -123,27 +123,27 @@ export default function Upload() {
               <CardContent>
                 <div className="space-y-6">
                   <div>
-                    <h3 className="text-lg font-semibold mb-3 text-emerald-500">High Confidence (≥95%)</h3>
+                    <h3 className="text-lg font-semibold mb-3 text-emerald-500">Perfect Range</h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      {mockExtractedData.filter(d => (d.confidence || 0) >= 95).map((data, idx) => (
+                      {mockExtractedData.filter(d => d.status === "perfect").map((data, idx) => (
                         <DataValueCard key={idx} {...data} />
                       ))}
                     </div>
                   </div>
 
                   <div>
-                    <h3 className="text-lg font-semibold mb-3 text-amber-500">Medium Confidence (≥90%)</h3>
+                    <h3 className="text-lg font-semibold mb-3 text-amber-500">Out of Range</h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      {mockExtractedData.filter(d => (d.confidence || 0) >= 90 && (d.confidence || 0) < 95).map((data, idx) => (
+                      {mockExtractedData.filter(d => d.status === "out_of_range").map((data, idx) => (
                         <DataValueCard key={idx} {...data} />
                       ))}
                     </div>
                   </div>
 
                   <div>
-                    <h3 className="text-lg font-semibold mb-3 text-red-500">Low Confidence (&lt;90%)</h3>
+                    <h3 className="text-lg font-semibold mb-3 text-red-500">Extreme Values</h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      {mockExtractedData.filter(d => (d.confidence || 0) < 90).map((data, idx) => (
+                      {mockExtractedData.filter(d => d.status === "extreme").map((data, idx) => (
                         <DataValueCard key={idx} {...data} />
                       ))}
                     </div>

@@ -7,22 +7,21 @@ export default function DataValueCardExample() {
         label="Blood Pressure"
         value="120/80"
         unit="mmHg"
-        confidence={98}
+        status="perfect"
         category="Cardiac"
       />
       <DataValueCard
         label="Blood Sugar"
         value="240"
         unit="mg/dL"
-        confidence={92}
-        outOfRange={true}
+        status="extreme"
         category="Diabetes"
       />
       <DataValueCard
         label="Cholesterol"
         value="195"
         unit="mg/dL"
-        confidence={88}
+        status="out_of_range"
         category="Cardiac"
       />
     </div>

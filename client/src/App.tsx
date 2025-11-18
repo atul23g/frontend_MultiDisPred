@@ -10,6 +10,7 @@ import Upload from "@/pages/Upload";
 import Manual from "@/pages/Manual";
 import History from "@/pages/History";
 import Triage from "@/pages/Triage";
+import Results from "@/pages/Results";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -20,6 +21,7 @@ function Router() {
       <Route path="/manual" component={Manual} />
       <Route path="/history" component={History} />
       <Route path="/triage" component={Triage} />
+      <Route path="/results" component={Results} />
       <Route component={NotFound} />
     </Switch>
   );
