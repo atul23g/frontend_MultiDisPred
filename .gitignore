@@ -1,4 +1,13 @@
+<<<<<<< HEAD
 .env
 .env.production
 web/.env.example    
 web/.env
+=======
+node_modules
+dist
+.DS_Store
+server/public
+vite.config.ts.*
+*.tar.gz
+>>>>>>> be6a5cd (Extracted stack files)
