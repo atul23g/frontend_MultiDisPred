@@ -1,0 +1,324 @@
+I'll help you create a comprehensive prompt for a frontend engineer to develop this website. Let me first analyze the current project structure and understand what we're working with.
+        
+            
+toolName: view_folder
+            
+status: success
+          
+/Users/atulyakumar/Desktop/Capstone copy 4
+          
+Now let me examine the web frontend structure and the Upload.tsx file to understand the current implementation:
+        
+            
+toolName: view_files
+            
+status: success
+          
+            
+filePath: /Users/atulyakumar/Desktop/Capstone copy 4/web/src/pages/Upload.tsx
+          
+
+        
+            
+toolName: view_files
+            
+status: success
+          
+            
+filePath: /Users/atulyakumar/Desktop/Capstone copy 4/web/package.json
+          
+
+        
+            
+toolName: view_files
+            
+status: success
+          
+            
+filePath: /Users/atulyakumar/Desktop/Capstone copy 4/README.md
+          
+Now let me examine the other key pages to understand the full application structure:
+        
+            
+toolName: view_files
+            
+status: success
+          
+            
+filePath: /Users/atulyakumar/Desktop/Capstone copy 4/web/src/pages/Triage.tsx
+          
+
+        
+            
+toolName: view_files
+            
+status: success
+          
+            
+filePath: /Users/atulyakumar/Desktop/Capstone copy 4/web/src/pages/History.tsx
+          
+
+        
+            
+toolName: view_files
+            
+status: success
+          
+            
+filePath: /Users/atulyakumar/Desktop/Capstone copy 4/web/src/App.tsx
+          
+Now let me check the styling and API structure to understand the complete frontend requirements:
+        
+            
+toolName: view_files
+            
+status: success
+          
+            
+filePath: /Users/atulyakumar/Desktop/Capstone copy 4/web/src/styles.css
+          
+
+        
+            
+toolName: view_files
+            
+status: success
+          
+            
+filePath: /Users/atulyakumar/Desktop/Capstone copy 4/web/src/lib/api.ts
+          
+Perfect! Now I have a comprehensive understanding of the MediSense AI medical application. Let me create a detailed prompt for a frontend engineer to develop this full website without any errors.
+
+# Comprehensive Frontend Development Prompt for MediSense AI
+
+## Project Overview
+Build a complete medical AI web application called **MediSense AI** that allows users to upload medical reports, get AI-powered health predictions, and receive professional medical triage advice. The application uses React 18 + TypeScript + Vite + Tailwind CSS.
+
+## 🎯 Core Requirements
+
+### **Authentication System**
+- **Clerk Integration**: Use `@clerk/clerk-react` for authentication
+- **Protected Routes**: All main pages require authentication except login
+- **User Management**: Sign in/out, user profile button in navigation
+- **Auth Bypass**: Support `VITE_DISABLE_AUTH=true` environment variable for development
+
+### **Main Pages & Features**
+
+#### 1. **Upload Page** (`/upload`) - Primary Landing
+**Core Functionality:**
+- **PDF Upload**: Drag-and-drop or file picker for medical reports (PDF only)
+- **Health Focus Selection**: Dropdown for disease types (Heart, Diabetes, Parkinson's, General Health)
+- **3-Step Process**: Upload → Review Data → Get Results with visual progress indicator
+- **Real-time Extraction**: Display extracted medical values with confidence scores
+- **Value Confirmation**: Optional confirmation step for extracted values
+- **Missing Data Input**: Form fields for any missing required values
+- **Lifestyle Factors**: Comprehensive lifestyle questionnaire (smoking, alcohol, exercise, diet, stress, sleep)
+- **Symptoms Checklist**: Current symptoms selection with medical terminology
+
+**Advanced Features:**
+- **Confidence Grouping**: High (≥95%), Medium (≥90%), Low (<90%) confidence levels
+- **Out-of-Range Alerts**: Visual warnings for abnormal values
+- **Medical Categories**: Organize values by system (Cardiac, Diabetes, CBC, etc.)
+- **Raw Text Display**: Toggle to view extracted OCR text
+- **Data Validation**: Real-time validation for numeric fields
+
+#### 2. **Triage Page** (`/triage`) - AI Health Assistant
+**Core Functionality:**
+- **Dr. Intelligence Chatbot**: Professional medical AI assistant interface
+- **Personalized Greetings**: Auto-generated welcome messages based on health data
+- **Medical Response Formatting**: Professional, emoji-free medical advice
+- **Chat History**: Persistent conversation history with timestamps
+- **Real-time Sync**: Synchronize with floating chatbot on other pages
+
+**Professional Features:**
+- **Medical Disclaimer**: Automatic disclaimer addition to responses
+- **Structured Responses**: Analysis, Recommendations, Next Steps sections
+- **Professional Styling**: Clean, medical-grade interface design
+- **Error Handling**: Graceful error messages and fallback responses
+
+#### 3. **History Page** (`/history`) - Health Records
+**Core Functionality:**
+- **Report Management**: List all uploaded reports with timestamps
+- **Health Data Display**: Show latest assessment with health score
+- **Quick Actions**: "Analyze" and "Consult" buttons for each report
+- **Visual Indicators**: Disease-specific icons and risk level badges
+
+**Data Display:**
+- **Health Score Visualization**: Large, prominent health score display
+- **Clinical Highlights**: Top 4 clinical values from latest assessment
+- **Lifestyle Summary**: Key lifestyle factors overview
+- **Symptom Tracking**: Active symptoms display
+
+#### 4. **Manual Entry Page** (`/manual`) - Alternative Input
+**Core Functionality:**
+- **Form-based Input**: Manual entry of medical values
+- **Disease-specific Forms**: Different forms for each health focus area
+- **Validation**: Same validation as upload page
+- **Integration**: Seamless flow to analysis and triage
+
+### **Global Components**
+
+#### **Navigation Bar**
+- **Brand**: "MediSense" logo/title
+- **Menu Items**: Upload, Manual, History, Dr. Intelligence
+- **User Controls**: Clerk user button or sign-in button
+- **Responsive**: Mobile-friendly hamburger menu
+
+#### **Floating Chatbot** (Global)
+- **Persistent Button**: Fixed position bottom-right
+- **Modal Interface**: Full chatbot modal when opened
+- **Data Sync**: Share conversation state with triage page
+- **Smart Display**: Hide on triage page to avoid duplication
+
+#### **Health Score Chart Component**
+- **Visual Representation**: Circular progress chart
+- **Risk Breakdown**: Contributing factors display
+- **Color Coding**: Green/Yellow/Red risk levels
+- **Animated**: Smooth transitions and loading states
+
+
+
+#### **Design Principles**
+- **Medical Professional**: Clean, trustworthy interface
+- **Dark Theme**: Professional dark color scheme with gradient accents
+- **Glass Morphism**: Subtle transparency and blur effects
+- **Smooth Animations**: Hover effects, transitions, loading states
+- **Responsive**: Mobile-first design approach
+- **Accessibility**: Proper contrast ratios and focus states
+
+#### **Component Styling**
+- **Cards**: Rounded corners, subtle borders, hover effects
+- **Buttons**: Gradient backgrounds, loading states, ripple effects
+- **Forms**: Clean input fields with focus states
+- **Alerts**: Color-coded notification system
+- **Badges**: Status indicators with icons
+
+### **API Integration**
+
+#### **Backend Endpoints**
+```typescript
+// Authentication
+POST /auth/clerk_sync
+
+// Report Processing
+POST /ingest/report
+GET /features/schema
+POST /features/complete
+
+// Prediction & Triage
+POST /predict/with_features
+POST /triage
+
+// History
+GET /history/reports
+GET /history/predictions
+```
+
+#### **Data Types**
+```typescript
+type Task = 'heart' | 'diabetes' | 'parkinsons' | 'general'
+
+interface Prediction {
+  label: number
+  probability: number
+  health_score: number
+  top_contributors?: string[]
+  prediction_id: string
+}
+
+interface ExtractedMeta {
+  value: any
+  unit?: string | null
+  confidence?: number
+  source?: string
+  out_of_range?: boolean
+}
+```
+
+### **State Management**
+- **Local Storage**: Health data, chat history, user preferences
+- **React State**: Component-level state for forms and UI
+- **Clerk Context**: Authentication state management
+- **URL State**: Navigation and report data passing
+
+### **Error Handling**
+- **API Errors**: Graceful error messages for failed requests
+- **Validation Errors**: Real-time form validation feedback
+- **Network Issues**: Offline/connection error handling
+- **File Upload**: PDF validation and size limits
+- **Authentication**: Login error handling and redirects
+
+### **Performance Optimization**
+- **Lazy Loading**: Component-based code splitting
+- **Image Optimization**: SVG icons, optimized assets
+- **API Caching**: Smart caching for repeated requests
+- **Debouncing**: Input field debouncing for search/filter
+- **Loading States**: Skeleton screens and progress indicators
+
+### **Security Requirements**
+- **File Validation**: Strict PDF validation and sanitization
+- **Input Sanitization**: XSS prevention in all user inputs
+- **API Security**: Proper JWT token handling
+- **CORS Handling**: Proper cross-origin request management
+- **Data Privacy**: No sensitive data in localStorage (use sessionStorage where appropriate)
+
+### **Browser Compatibility**
+- **Modern Browsers**: Chrome, Firefox, Safari, Edge (latest 2 versions)
+- **Mobile Browsers**: iOS Safari, Chrome Mobile
+- **Progressive Enhancement**: Graceful degradation for older browsers
+- **Feature Detection**: Modern JavaScript feature detection
+
+### **Testing Requirements**
+- **Unit Tests**: Component-level testing with Jest/Vitest
+- **Integration Tests**: API integration testing
+- **E2E Tests**: Critical user flows (upload → analysis → triage)
+- **Accessibility Tests**: WCAG 2.1 AA compliance
+- **Performance Tests**: Lighthouse score > 90
+
+### **Deployment Configuration**
+- **Vercel Ready**: Proper build configuration for Vercel deployment
+- **Environment Variables**: Support for all required API endpoints
+- **Build Optimization**: Production build optimization
+- **CDN Ready**: Asset optimization for CDN delivery
+
+### **Documentation Requirements**
+- **Component Documentation**: JSDoc comments for all components
+- **API Integration**: Clear API endpoint documentation
+- **Usage Examples**: Code examples for complex features
+- **Setup Guide**: Step-by-step setup instructions
+
+## 🚀 Success Criteria
+
+1. **Zero Errors**: No console errors or runtime exceptions
+2. **Smooth UX**: All interactions feel responsive and intuitive
+3. **Professional Quality**: Medical-grade interface design
+4. **Full Functionality**: All features work as specified
+5. **Performance**: Page load < 3s, interactions < 100ms
+6. **Accessibility**: WCAG 2.1 AA compliant
+7. **Mobile First**: Perfect mobile experience
+8. **Cross-Browser**: Consistent experience across browsers
+
+## 📋 Development Checklist
+
+- [ ] Set up React 18 + TypeScript + Vite project
+- [ ] Configure Tailwind CSS with custom design system
+- [ ] Integrate Clerk authentication
+- [ ] Build navigation and layout components
+- [ ] Implement Upload page with all features
+- [ ] Create Triage page with chatbot interface
+- [ ] Build History page with report management
+- [ ] Add Manual entry page
+- [ ] Implement floating chatbot component
+- [ ] Add Health Score Chart component
+- [ ] Integrate all API endpoints
+- [ ] Add comprehensive error handling
+- [ ] Implement responsive design
+- [ ] Add loading states and animations
+- [ ] Test all user flows
+- [ ] Optimize performance
+- [ ] Add accessibility features
+- [ ] Configure deployment settings
+
+This prompt provides everything needed to build a complete, production-ready medical AI application with zero errors and professional quality.
+
+Follow the image to have idea of design and color and then give complete frontend 
